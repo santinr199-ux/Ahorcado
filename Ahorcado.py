@@ -78,9 +78,9 @@ deportes = ["futbol", "tenis", "natacion", "basquet", "voleibol"]
 comida = ["pizza", "hamburguesa", "ensalada", "sopa", "arroz"]
 
 jugar = 1 
-print("¡Bienvenido al Juego del ahorcado!")
 
 while jugar == 1:
+    print("¡Bienvenido al Juego del ahorcado!")
     print("Seleccione una opcion para jugar: ")
     print("1. Jugar solo\n2. Jugar con amigo")
     modo = int(input("MODO: "))
@@ -141,6 +141,7 @@ while jugar == 1:
         print("")
         letra = input("Ingrese una letra: ")
         while len(letra) != 1:
+            print("Escriba solo una letra")
             letra = input("Ingrese una letra: ")
 
         if letra in palabra:
