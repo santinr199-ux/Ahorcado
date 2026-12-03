@@ -1,10 +1,4 @@
 # Juego del Ahorcado
-
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
-![Interfaz](https://img.shields.io/badge/interfaz-consola-lightgrey)
-![Materia](https://img.shields.io/badge/materia-L%C3%B3gica%20de%20programaci%C3%B3n-blue)
-![Estado](https://img.shields.io/badge/estado-funcional-brightgreen)
-
 Versión en consola del clásico juego del ahorcado, escrita en Python. Se puede jugar solo, con una palabra elegida al azar por el programa, o con un amigo que escribe la palabra secreta.
 
 ## Contexto del proyecto
@@ -83,7 +77,7 @@ Las palabras están escritas en minúscula y sin tildes.
 
 ## Diagramas
 
-El archivo [`Diagramas_de_el_ahorcado.pdf`](Diagramas_de_el_ahorcado.pdf) contiene el diagrama de flujo del juego, hecho antes de programar. Se divide en tres partes:
+El archivo (Diagramas_de_el_ahorcado.pdf) contiene el diagrama de flujo del juego, hecho antes de programar. Se divide en tres partes:
 
 | Parte | Qué representa |
 |---|---|
