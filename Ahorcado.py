@@ -194,6 +194,5 @@ while jugar == 1:
     while jugar != 1 and jugar != 2:
         jugar = int(input("Ingrese una opcion valida: "))
     
-
 # DIAGRAMA 3: Mostrar mensaje "Gracias por jugar" / FIN
 print("Gracias por jugar")
