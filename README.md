@@ -1,22 +1,38 @@
 # Juego del Ahorcado
 
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
-![Interfaz](https://img.shields.io/badge/interfaz-consola-lightgrey)
-![Materia](https://img.shields.io/badge/materia-L%C3%B3gica%20de%20programaci%C3%B3n-blue)
-![Estado](https://img.shields.io/badge/estado-funcional-brightgreen)
-
 Versión en consola del clásico juego del ahorcado, escrita en Python. Se puede jugar solo, con una palabra elegida al azar por el programa, o con un amigo que escribe la palabra secreta.
+
+## Datos del proyecto
+
+| Campo | Detalle |
+|---|---|
+| Nombre del proyecto | Juego del Ahorcado: proyecto integrador |
+| Integrantes | Santiago Nicolás Núñez Romero |
+| Materia | Lógica de programación |
+| Universidad | Universidad Internacional del Ecuador (UIDE) |
+| Fecha | 13 de diciembre de 2026 |
+
+## Objetivo del sistema
+
+Desarrollar en Python un juego del ahorcado que funcione en la terminal y que permita jugar solo o con un amigo. El programa aplica lo visto en la materia (variables, condicionales, bucles, listas y funciones) y sigue un diseño hecho antes con diagramas.
 
 ## Contexto del proyecto
 
-Este programa nació como actividad de aprendizaje autónomo de la materia Lógica de programación, en la UIDE. Primero se diseñó el juego en papel, con diagramas, y después se programó siguiendo ese diseño. Por eso el repositorio incluye el código y también el PDF con los diagramas.
+El proyecto se desarrolló en tres etapas:
 
-## Características
+| Etapa | Qué se hizo |
+|---|---|
+| Autónomo 1 | Elección del juego, análisis del problema y diagramas de casos de uso y de arquitectura. |
+| Autónomo 2 | Primera versión del programa en un solo archivo (`Ahorcado_1.py`), con su diagrama de flujo. |
+| Proyecto integrador | Código reorganizado con funciones y dividido en tres archivos, con los diagramas actualizados. |
+
+## Descripción de funcionalidades
 
 - Dos modos de juego: solo o con un amigo.
 - Banco de palabras dividido en cuatro temas, más una opción para mezclar todos.
 - Seis vidas y un dibujo del ahorcado que se completa con cada error.
-- Validación de las opciones del menú y de la letra ingresada.
+- Validación de las opciones de los menús y de la cantidad de letras ingresadas.
+- Mensaje de victoria o derrota, con la palabra revelada al final.
 - Opción de volver a jugar sin cerrar el programa.
 
 ## Tecnologías
@@ -26,8 +42,9 @@ Este programa nació como actividad de aprendizaje autónomo de la materia Lógi
 | Python 3 | Lenguaje del programa |
 | `random` | Elegir la palabra al azar con `random.choice` |
 | Visual Studio Code | Editor usado durante el desarrollo |
+| Git y GitHub | Control de versiones |
 
-El programa solo usa `if`, `for` y `while`, además de la librería `random`, que es lo visto hasta ahora en clase.
+El programa usa `if`, `elif`, `else`, `for`, `while`, listas y funciones, además de la librería `random`.
 
 ## Requisitos
 
@@ -49,7 +66,7 @@ cd Programa-1-El-Ahorcado
 python Ahorcado.py
 ```
 
-En algunos sistemas el comando es `python3 Ahorcado.py`.
+En algunos sistemas el comando es `python3 Ahorcado.py`. Los tres archivos `.py` deben estar en la misma carpeta, porque **Ahorcado.py** importa a los otros dos.
 
 ## Cómo se juega
 
@@ -81,22 +98,46 @@ Cuando juegas solo puedes elegir uno de estos temas. La opción 5 toma una palab
 
 Las palabras están escritas en minúscula y sin tildes.
 
+## Organización del código
+
+El programa está dividido en tres archivos, cada uno con una tarea:
+
+| Archivo | Qué contiene |
+|---|---|
+| **dibujos_banco.py** | Los siete dibujos del ahorcado, la lista **DIBUJOS** y las listas de palabras por tema |
+| **menus.py** | Las funciones **menu_modo**, **menu_tema** y **menu_repetir**, con su validación |
+| **Ahorcado.py** | Las funciones **elegir_palabra** y **jugar_partida**, y el ciclo principal del juego |
+
+El orden de ejecución es: **menu_modo**, **elegir_palabra**, **jugar_partida** y **menu_repetir**, que se repite mientras el jugador quiera volver a jugar.
+
+## Arquitectura
+
+El diseño sigue el modelo Modelo, Vista y Controlador (MVC):
+
+| Parte | Archivo | Qué hace |
+|---|---|---|
+| Vista | **menus.py** y las entradas y salidas por consola | Muestra los menús y recibe lo que escribe el jugador |
+| Controlador | **Ahorcado.py** | Decide qué ocurre en cada momento de la partida |
+| Modelo | **dibujos_banco.py** | Guarda los datos del juego: dibujos y palabras |
+
 ## Diagramas
 
-El archivo (Diagramas_de_el_ahorcado.pdf) contiene el diagrama de flujo del juego, hecho antes de programar. Se divide en tres partes:
+El repositorio incluye los diagramas del proyecto:
 
-| Parte | Qué representa |
+| Diagrama | Qué representa |
 |---|---|
-| 1 | Elección del modo de juego y del tema, con sus validaciones |
-| 2 | Ciclo de la partida: pedir una letra, revisar si pertenece a la palabra y actualizar vidas y dibujo |
-| 3 | Final de la partida: volver a jugar o salir |
+| Casos de uso | Las acciones que cada jugador puede hacer con el sistema |
+| Flujo | Una sección por función (**menu_modo**, **menu_tema**, **elegir_palabra**, **jugar_partida** y **menu_repetir**) y el flujo principal |
+| Arquitectura | La organización en Modelo, Vista y Controlador |
 
 ## Estructura del repositorio
 
 ```text
 .
-├── Ahorcado.py                    # Código del juego
-├── Diagramas_de_el_ahorcado.pdf   # Diagramas de flujo del diseño
+├── Ahorcado.py        # Ciclo principal, elegir_palabra y jugar_partida
+├── menus.py           # Menús de modo, tema y volver a jugar
+├── dibujos_banco.py   # Dibujos del ahorcado y banco de palabras
+├── Diagramas del Juego #Diagramas de flujo y arquitectura
 └── README.md
 ```
 
@@ -104,7 +145,7 @@ El archivo (Diagramas_de_el_ahorcado.pdf) contiene el diagrama de flujo del jueg
 
 ```text
 ¡Bienvenido al Juego del ahorcado!
-Seleccione una opcion para jugar:
+Seleccione un modo de juego:
 1. Jugar solo
 2. Jugar con amigo
 MODO: 1
@@ -115,7 +156,7 @@ Seleccione el tema de la palabra:
 3. Deportes
 4. Comida
 5. Cualquiera
-TEMA SELECTO: 1
+TEMA: 1
 
 VIDAS: 6
 
@@ -129,21 +170,17 @@ VIDAS: 6
 
 _ _ _ _
 
-Ingrese una letra: a
+Letra: a
 ```
 
 ## Limitaciones conocidas
 
-El programa es una primera versión y todavía tiene cosas por mejorar:
-
-- En el modo con amigo, la palabra secreta no se valida: acepta números, mayúsculas y símbolos, y se ve en pantalla mientras se escribe.
-- Si ingresas una letra en mayúscula, el programa no la reconoce porque las palabras del banco están en minúscula.
-- Repetir una letra que ya fallaste te quita otra vida.
-- Si escribes algo que no es un número en los menús, el programa se detiene con un error.
+- La letra ingresada solo se valida por cantidad: un número o un símbolo también cuenta como intento.
+- En el modo con amigo, la palabra secreta se ve en pantalla mientras se escribe y no se valida: si se deja vacía, el programa da la victoria apenas se ingresa una letra.
 - Solo hay cinco palabras por tema.
 
 ## Autor
 
-Santiago Nicolás Nuñez Romero
+Santiago Nicolás Núñez Romero
 Estudiante de Ingeniería en Ciberseguridad, primer ciclo, Universidad Internacional del Ecuador (UIDE)
 GitHub: [santinr199-ux](https://github.com/santinr199-ux)

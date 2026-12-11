@@ -1,198 +1,92 @@
 import random
+import dibujos_banco
+import menus
 
-# DIBUJOS DEL AHORCADO (se muestran en el Diagrama 2)
-dibujo6 = """
-  +---+
-  |   |
-      |
-      |
-      |
-      |
-=========
-"""
 
-dibujo5 = """
-  +---+
-  |   |
-  O   |
-      |
-      |
-      |
-=========
-"""
-
-dibujo4 = """
-  +---+
-  |   |
-  O   |
-  |   |
-      |
-      |
-=========
-"""
-
-dibujo3 = """
-  +---+
-  |   |
-  O   |
- /|   |
-      |
-      |
-=========
-"""
-
-dibujo2 = """
-  +---+
-  |   |
-  O   |
- /|\\  |
-      |
-      |
-=========
-"""
-
-dibujo1 = """
-  +---+
-  |   |
-  O   |
- /|\\  |
- /    |
-      |
-=========
-"""
-
-dibujo0 = """
-  +---+
-  |   |
-  O   |
- /|\\  |
- / \\  |
-      |
-=========
-"""
-
-# BANCO DE PALABRAS (de aquí se extrae la palabra en el Diagrama 1)
-animales = ["perro", "gato", "leon", "tigre", "conejo"]
-paises = ["ecuador", "colombia", "argentina", "brasil", "mexico"]
-deportes = ["futbol", "tenis", "natacion", "basquet", "voleibol"]
-comida = ["pizza", "hamburguesa", "ensalada", "sopa", "arroz"]
-
-jugar = 1
-
-# INICIO
-
-while jugar == 1:
-    # DIAGRAMA 1: Modo de juego
-    print("")
-    print("¡Bienvenido al Juego del ahorcado!")
-    print("Seleccione una opcion para jugar: ")
-    print("1. Jugar solo\n2. Jugar con amigo")
-    modo = int(input("MODO: "))
-
-    # DIAGRAMA 1: ¿Modo válido (1 o 2)?
-    while modo != 1 and modo != 2:
-        print("")
-        print("Opcion no valida, intente de nuevo")
-        modo = int(input("MODO: "))
-    
-
-    # DIAGRAMA 1: 1. Jugar solo
-    if modo == 1:
-        # DIAGRAMA 1: Mostrar menú de palabras
-        print("")
-        print("Seleccione el tema de la palabra:")
-        print("1. Animales")
-        print("2. Paises")
-        print("3. Deportes")
-        print("4. Comida")
-        print("5. Cualquiera")
-        opcion = int(input("TEMA SELECTO: "))
-
-        # DIAGRAMA 1: ¿Tema válido (1 a 5)?
-        while opcion not in [1, 2, 3, 4, 5]:
-            print("")
-            print("Opcion no valida, intente de nuevo")
-            opcion = int(input("TEMA SELECTO: "))
-
-        # DIAGRAMA 1: Elegir opción (por tema OP1-4)
-        if opcion == 1:
-            palabra = random.choice(animales)
-        elif opcion == 2:
-            palabra = random.choice(paises)
-        elif opcion == 3:
-            palabra = random.choice(deportes)
-        elif opcion == 4:
-            palabra = random.choice(comida)
-        # DIAGRAMA 1: Cualquiera (OP5)
-        elif opcion == 5:
-            cualquiera = animales + paises + deportes + comida
+# FUNCIÓN: elegir palabra
+def elegir_palabra(modo):
+    # Condicional: modo de juego (solo o con amigo)
+    if modo == '1':
+        opcion = menus.menu_tema()
+        # Condicional: elegir tema
+        if opcion == '1':
+            palabra = random.choice(dibujos_banco.animales)
+        elif opcion == '2':
+            palabra = random.choice(dibujos_banco.paises)
+        elif opcion == '3':
+            palabra = random.choice(dibujos_banco.deportes)
+        elif opcion == '4':
+            palabra = random.choice(dibujos_banco.comida)
+        else:
+            # Tema cualquiera: junta todas las listas
+            cualquiera = (dibujos_banco.animales + dibujos_banco.paises + dibujos_banco.deportes + dibujos_banco.comida)
             palabra = random.choice(cualquiera)
-    # DIAGRAMA 1: 2. Jugar con amigo
-    elif modo == 2:
-        # DIAGRAMA 1: Ingresar palabra
-        palabra = input("Ingrese la palabra secreta: ")
+    else:
+        # Modo con amigo: el amigo escribe la palabra
+        print("")
+        palabra = input("Ingrese la palabra secreta: ").lower()
+    return palabra
 
-    # DIAGRAMA 2: Iniciar partida con 6 vidas
+
+# FUNCIÓN: jugar partida
+def jugar_partida(palabra):
     vidas = 6
     palabra_oculta = ["_"] * len(palabra)
+    letras_usadas = []
 
-    # DIAGRAMA 2: ¿Quedan vidas?
+    # Ciclo: repetir turnos mientras queden vidas
     while vidas > 0:
-        # DIAGRAMA 2: Mostrar el dibujo del ahorcado y espacios de la palabra
         print("")
         print("VIDAS:", vidas)
-        if vidas == 6:
-            print(dibujo6)
-        elif vidas == 5:
-            print(dibujo5)
-        elif vidas == 4:
-            print(dibujo4)
-        elif vidas == 3:
-            print(dibujo3)
-        elif vidas == 2:
-            print(dibujo2)
-        elif vidas == 1:
-            print(dibujo1)
-
+        print(dibujos_banco.DIBUJOS[vidas])
         print(" ".join(palabra_oculta))
         print("")
 
-        # DIAGRAMA 2: Ingresar letra / ¿Es una sola letra?
-        letra = input("Ingrese una letra: ")
+        letra = input("Letra: ").lower()
+        # Ciclo: validar que sea una sola letra
         while len(letra) != 1:
-            print("Escriba solo una letra")
             print("")
-            letra = input("Ingrese una letra: ")
+            # Condicional: letra vacía o con más de un carácter
+            if len(letra) == 0:
+                print("¡POR FAVOR INGRESE UNA LETRA!")
+            elif len(letra) > 1:
+                print("Escriba solo una letra")
+            letra = input("Letra: ")
 
-        # DIAGRAMA 2: ¿Pertenece a la palabra?
+        # Condicional: letra repetida (no quita vida)
+        if letra in letras_usadas:
+            print("")
+            print("Ya usaste esa letra, intenta con otra")
+            continue
+        letras_usadas.append(letra)
+
+        # Condicional: la letra acierta o falla
         if letra in palabra:
-            # Sí: Revelar posición
+            # Ciclo: revelar la letra en todas sus posiciones
             for i in range(len(palabra)):
                 if palabra[i] == letra:
                     palabra_oculta[i] = letra
         else:
-            # No: Quitar una vida
             vidas -= 1
 
-        # DIAGRAMA 2: ¿Palabra completa? Sí: mensaje de victoria
+        # Condicional: revisar si ganó
         if "_" not in palabra_oculta:
             print("")
-            
             print("¡Has ganado!\nLa palabra era:", palabra)
             break
-    # DIAGRAMA 2: ¿Quedan vidas? No: mensaje de derrota y palabra secreta
     else:
+        # Se acabaron las vidas: perdió
         print("")
-        print(dibujo0)
-        print("¡Perdiste!\n la palabra era:", palabra)
+        print(dibujos_banco.DIBUJOS[0])
+        print("¡Perdiste!\nla palabra era:", palabra)
 
-    # DIAGRAMA 3: Elegir opción (1. Volver a jugar / 2. Salir del juego)
-    print("")
-    print("1. Volver a jugar\n2. Salir del juego")
-    jugar = int(input("Opcion: "))
-    # DIAGRAMA 3: ¿Opción válida (1 o 2)?
-    while jugar != 1 and jugar != 2:
-        jugar = int(input("Ingrese una opcion valida: "))
-    
-# DIAGRAMA 3: Mostrar mensaje "Gracias por jugar" / FIN
+
+# Ciclo principal: repetir el juego
+jugar = '1'
+while jugar == '1':
+    modo = menus.menu_modo()
+    palabra = elegir_palabra(modo)
+    jugar_partida(palabra)
+    jugar = menus.menu_repetir()
+
 print("Gracias por jugar")
